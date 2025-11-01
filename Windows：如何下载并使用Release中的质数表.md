@@ -1,7 +1,7 @@
 # 在 Windows 上解压并使用 primelist 归档（calcprimelist-cpp）
 
-> 对应的 Release：**primelist_for_6e12**（自动生成的分块，区间 [1, 6e12)）——该页面显示为 *“Automated prime chunks for [1,6e12]”*，下有若干打包的 Assets。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp/releases/tag/primelist_for_6e12)][1])
-> 程序的导出格式支持 `text`、`binary`、`zstd（Zstd+Δ）`，其中 `binary` 为 *uint64 little-endian*；`zstd` 是“Δ 编码后的 uint64 序列再用 Zstd 压缩”。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+> 对应的 Release：**primelist_for_6e12**（自动生成的分块，区间 [1, 6e12)）——该页面显示为 *“Automated prime chunks for [1,6e12]”*，下有若干打包的 Assets。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp/releases/tag/primelist_for_6e12)])
+> 程序的导出格式支持 `text`、`binary`、`zstd（Zstd+Δ）`，其中 `binary` 为 *uint64 little-endian*；`zstd` 是“Δ 编码后的 uint64 序列再用 Zstd 压缩”。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)])
 
 ## 0. 准备与注意事项
 
@@ -21,7 +21,7 @@
 ## 1. 下载 Release 资产
 
 1. 打开仓库的 Release 页面，找到 **primelist_for_6e12**。
-2. 在 **Assets** 区逐个下载你需要的 ZIP 包（每个 ZIP 里包含若干 `.txt` / `.bin` / `.zst` 文件，按区间分块）。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp/releases/tag/primelist_for_6e12)][1])
+2. 在 **Assets** 区逐个下载你需要的 ZIP 包（每个 ZIP 里包含若干 `.txt` / `.bin` / `.zst` 文件，按区间分块）。
 
 > 可选：若 Release 提供了校验文件（如 `.sha256`），可在 PowerShell 验证：
 
@@ -62,7 +62,7 @@ Get-ChildItem . -Filter *.zip | ForEach-Object {
 
 ### 3.1 `.txt`
 
-* **内容**：每行一个十进制素数，以换行 `\n` 分隔（人类可读，体积较大）。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+* **内容**：每行一个十进制素数，以换行 `\n` 分隔（人类可读，体积较大）。
 * **查看/处理**：
 
   * 快速看前几行：
@@ -78,7 +78,7 @@ Get-ChildItem . -Filter *.zip | ForEach-Object {
 
 ### 3.2 `.bin`
 
-* **内容**：按顺序把每个素数写成 **little-endian 的 uint64**，无头部（体积适中，读取高效）。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+* **内容**：按顺序把每个素数写成 **little-endian 的 uint64**，无头部（体积适中，读取高效）。
 * **示例：用 Python 读取**
 
   ```python
@@ -93,11 +93,11 @@ Get-ChildItem . -Filter *.zip | ForEach-Object {
   print(len(primes), primes[:10])
   ```
 
-  > 该读取方式与仓库 README 对 `binary` 的定义一致。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+  > 该读取方式与仓库 README 对 `binary` 的定义一致。
 
 ### 3.3 `.zst`（Zstd+Δ）
 
-* **含义**：文件内保存的是 **差分（Δ）序列**，每个元素为 `uint64 little-endian`；需 **先解 Zstd** 得到差分序列，再 **前缀和** 还原为素数。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+* **含义**：文件内保存的是 **差分（Δ）序列**，每个元素为 `uint64 little-endian`；需 **先解 Zstd** 得到差分序列，再 **前缀和** 还原为素数。
 
 #### 解码步骤
 
@@ -153,13 +153,13 @@ Get-ChildItem . -Filter *.zip | ForEach-Object {
           ftxt.write(f"{total}\n")
   ```
 
-> 如果你只需**快速查询/转换**，建议优先产出 `primes.bin`，它更紧凑、读取更快；`primes.txt` 体积较大，仅在需要人读或与其他文本工具互操作时再导出。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+> 如果你只需**快速查询/转换**，建议优先产出 `primes.bin`，它更紧凑、读取更快；`primes.txt` 体积较大，仅在需要人读或与其他文本工具互操作时再导出。
 
 ---
 
 ## 4. 结合仓库程序/库进一步使用
 
-* 你可以直接用本仓库的可执行程序 `prime-sieve` 生成/验证区间数据，或把静态/共享库集成到你的项目里（CMake、C++ 接口、以及导出的 C ABI/DLL）。编译与用法详见 README 中的“快速开始/输出格式/库集成”等章节。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+* 你可以直接用本仓库的可执行程序 `prime-sieve` 生成/验证区间数据，或把静态/共享库集成到你的项目里（CMake、C++ 接口、以及导出的 C ABI/DLL）。编译与用法详见 README 中的“快速开始/输出格式/库集成”等章节。
 
 ---
 
@@ -169,8 +169,8 @@ Get-ChildItem . -Filter *.zip | ForEach-Object {
 A：请先确认 ZIP 完整下载；对 `.zst`，务必先解出 `delta.bin`，再做前缀和还原。若用 7-Zip，请更新到较新版本（已支持 Zstandard）。
 
 **Q：生成 `.txt` 很慢/很大？**
-A：`txt` 适合人读但不利于磁盘/带宽；批量处理建议优先使用 `binary` 或保留 `.zst`。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+A：`txt` 适合人读但不利于磁盘/带宽；批量处理建议优先使用 `binary` 或保留 `.zst`。
 
 **Q：Python 没装怎么办？**
-A：可以只用 `zstd.exe` 解出 `delta.bin`，然后用你熟悉的语言按“uint64 小端差分 + 前缀和”的逻辑还原即可（思路同上）。([[GitHub](https://github.com/lzray-universe/calcprimelist-cpp)][2])
+A：可以只用 `zstd.exe` 解出 `delta.bin`，然后用你熟悉的语言按“uint64 小端差分 + 前缀和”的逻辑还原即可（思路同上）。
 
